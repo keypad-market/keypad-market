@@ -253,12 +253,12 @@
     {
       "name": "Long Dawn",
       "packageName": "io.github.djmcc34.longdawn",
-      "versionCode": 14,
+      "versionCode": 15,
       "description": "Found cities, explore and outlast six tribes. Turn by turn.",
       "category": "Action",
       "size": 173645,
-      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/longdawn.apk",
-      "sha256": "4150794449cacea74f018a418994ca1d4aa5d517f5225c17a1054217a96c8c8c"
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/longdawn-1.4/longdawn.apk",
+      "sha256": "a2858b4c2bcfe0e46f8a5b2c2b756615974c33cc9fb1beea3b104d3e888609a6"
     }
   ]
 }
