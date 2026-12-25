@@ -59,7 +59,7 @@ def main():
     app.update(versionCode=int(version), size=len(data), sha256=sha256)
     if args.url:
         app["apkUrl"] = args.url
-    CATALOG.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    CATALOG.write_bytes((json.dumps(catalog, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     print(f"{app['name']}: versionCode {version}, {len(data)} bytes, sha256 {sha256}\nLink: {app['apkUrl']}")
 
 
