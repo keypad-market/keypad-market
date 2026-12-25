@@ -15,7 +15,23 @@ code](https://github.com/keypad-market/apps) are in their own repository.
 
 ## Install it
 
-You need a computer and a USB cable, only this once. After that the phone installs apps by itself.
+You only do this once. After that the phone installs apps by itself.
+
+### With WhatsApp
+
+The easiest way, if the phone has WhatsApp. It needs no cable and no settings codes.
+
+1. On a computer or smartphone with WhatsApp, download
+   [keypad-market.apk](https://github.com/keypad-market/keypad-market/releases/latest/download/keypad-market.apk)
+2. Send it as a **document** to the person with the keypad phone, or to yourself if it is your own
+3. On the keypad phone, open the file in WhatsApp. The first time, Android asks you to allow installs from WhatsApp: turn on
+   "Allow from this source" and press Back, which takes you back to the file. Open it again if nothing happens
+4. Choose Install. If it starts on Cancel, press Right and then OK
+
+Then open Keypad Market and [allow it to install apps](#allow-the-store-to-install-apps) too. Android asks this separately for
+each app that installs others.
+
+### With a computer and a USB cable
 
 **1. Get the files on your computer**
 
@@ -40,20 +56,20 @@ adb install keypad-market.apk
 On a Mac or Linux, type `./adb` instead of `adb`. The phone asks whether to trust the computer: choose Allow, and type the
 line again if it failed the first time. It is done when it says `Success`.
 
-**4. Allow it to install apps**
+When you are done, turn USB debugging off again.
+
+### Allow the store to install apps
 
 Open Keypad Market, press `*` to get the list, and press OK on an app. The first time, Android asks for permission: press
 OK again, turn on "Allow from this source", press Back, and press OK on the app once more.
 
 Android then asks before every install. It starts on Cancel, so press Right and then OK.
 
-If the phone has no screen for "Allow from this source", type this on the computer:
+If the phone has no screen for "Allow from this source", connect it to a computer with USB debugging on, as above, and type:
 
 ```
 adb shell appops set io.github.djmcc34.keypadmarket REQUEST_INSTALL_PACKAGES allow
 ```
-
-When you are done, turn USB debugging off again.
 
 ## Using it
 
@@ -66,7 +82,8 @@ When you are done, turn USB debugging off again.
 | Soft key | Menu, with help |
 | 0 | Uninstall. **This also deletes the app's saved games and data** |
 
-The store can't update itself. For a new version, repeat step 3 with the new file and `adb install -r keypad-market.apk`.
+The store can't update itself. For a new version, install the new file the same way as before. With a computer, use
+`adb install -r keypad-market.apk`.
 
 ## If something goes wrong
 
