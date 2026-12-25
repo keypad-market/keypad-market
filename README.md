@@ -43,7 +43,11 @@ line again if it failed the first time. It is done when it says `Success`.
 **4. Allow it to install apps**
 
 Open Keypad Market, press `*` to get the list, and press OK on an app. The first time, Android asks for permission: press
-OK again, turn on "Allow from this source", and press Back. If the phone has no screen for that, type this on the computer:
+OK again, turn on "Allow from this source", press Back, and press OK on the app once more.
+
+Android then asks before every install. It starts on Cancel, so press Right and then OK.
+
+If the phone has no screen for "Allow from this source", type this on the computer:
 
 ```
 adb shell appops set io.github.djmcc34.keypadmarket REQUEST_INSTALL_PACKAGES allow
