@@ -1,0 +1,254 @@
+{
+  "apps": [
+    {
+      "name": "Minesweeper",
+      "packageName": "io.github.djmcc34.minesweeper",
+      "versionCode": 3,
+      "description": "Classic Minesweeper for keypad phones.",
+      "category": "Puzzle",
+      "size": 67149,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/minesweeper.apk",
+      "sha256": "30644e1f488ee748ea86a8dbabd8cb08671a41a123618c2e1a278ea33eb958a0"
+    },
+    {
+      "name": "Chess",
+      "packageName": "io.github.djmcc34.chess",
+      "versionCode": 2,
+      "description": "Chess for two players or against the computer.",
+      "category": "Board & cards",
+      "size": 75341,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/chess.apk",
+      "sha256": "c323b971b7835bfd32a7f9f9531edfaee4d25a7618b523875efa8ff31f6d966a"
+    },
+    {
+      "name": "Ghosty",
+      "packageName": "io.github.djmcc34.ghosty",
+      "versionCode": 2,
+      "description": "Hatch a pet ghost, feed it, play and explore dungeons.",
+      "category": "Action",
+      "size": 145879,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/ghosty.apk",
+      "sha256": "ae9611035f0e6606c7031bc40411b1ddd0ad973810652cb015c9d3a49ed80f88"
+    },
+    {
+      "name": "Solitaire",
+      "packageName": "io.github.djmcc34.solitare",
+      "versionCode": 2,
+      "description": "Classic solitaire card game for keypad phones.",
+      "category": "Board & cards",
+      "size": 104583,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/solitare.apk",
+      "sha256": "beb2b6f0f3ff3870b9c0771ead6c65ff0d3e1a0203efc4704a6b5a9475539691"
+    },
+    {
+      "name": "Sudoku",
+      "packageName": "io.github.djmcc34.sudoku",
+      "versionCode": 2,
+      "description": "Sudoku with easy, medium and hard puzzles for keypad phones.",
+      "category": "Puzzle",
+      "size": 63053,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/sudoku.apk",
+      "sha256": "bc068d53fdd9ae6e9bbb50025922cd274d22bdec972ca7ce5f4b87b97e4ed876"
+    },
+    {
+      "name": "2048",
+      "packageName": "io.github.djmcc34.a2048",
+      "versionCode": 2,
+      "description": "Slide and merge tiles to make 2048.",
+      "category": "Puzzle",
+      "size": 58957,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/2048.apk",
+      "sha256": "ccfb76f2d045932cf2fd26ce499abd5c142ed398a1b1d9b8e13afe043af94c39"
+    },
+    {
+      "name": "Daily Word",
+      "packageName": "io.github.djmcc34.dailyword",
+      "versionCode": 2,
+      "description": "Guess the 5-letter word of the day in 6 tries.",
+      "category": "Puzzle",
+      "size": 108277,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/dailyword.apk",
+      "sha256": "deaea6bf3c9af4b595ff5a677e865d3c00836060fac71b92c9bce0d9f9da1a58"
+    },
+    {
+      "name": "Tally",
+      "packageName": "io.github.djmcc34.tally",
+      "versionCode": 2,
+      "description": "Count habits and goals, with streaks.",
+      "category": "Tools",
+      "size": 67149,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/tally.apk",
+      "sha256": "8cc09970f28c918d2fd11f1729591cc77bb75dfaaf8620f104a28136f4308cfb"
+    },
+    {
+      "name": "Meditate",
+      "packageName": "io.github.djmcc34.meditate",
+      "versionCode": 2,
+      "description": "Meditation timer with a soft bell, even with the flip closed.",
+      "category": "Tools",
+      "size": 75397,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/meditate.apk",
+      "sha256": "e9b3e494df6964dfdea5891c1366b7bafc45c0b217cb15e95ed17cb9438d8d3b"
+    },
+    {
+      "name": "Calories",
+      "packageName": "io.github.djmcc34.calories",
+      "versionCode": 2,
+      "description": "Simple daily calorie log with saved foods.",
+      "category": "Tools",
+      "size": 71245,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/calories.apk",
+      "sha256": "7fa01d7221042ee1ffc6dcde1053aad8e778b945431feb985fc6e9ae116ca089"
+    },
+    {
+      "name": "Slide Puzzle",
+      "packageName": "io.github.djmcc34.slide",
+      "versionCode": 2,
+      "description": "Slide the number tiles into order: 3x3, 4x4 or 5x5.",
+      "category": "Puzzle",
+      "size": 50765,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/slide.apk",
+      "sha256": "240a1a2b81d43165e21550bf3ad6eeb98b6b9fca0b54c86a7201d744af3bde1f"
+    },
+    {
+      "name": "Yacht",
+      "packageName": "io.github.djmcc34.yacht",
+      "versionCode": 1,
+      "description": "Classic Yacht dice, solo or for 2 to 4 players.",
+      "category": "Board & cards",
+      "size": 67149,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/yacht.apk",
+      "sha256": "0f257efadfbc50117288b19f28078d455bb4bb1cb59e5a306098521c28db6883"
+    },
+    {
+      "name": "Reversi",
+      "packageName": "io.github.djmcc34.reversi",
+      "versionCode": 1,
+      "description": "Reversi against the computer or a friend.",
+      "category": "Board & cards",
+      "size": 63053,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/reversi.apk",
+      "sha256": "afa594b6636e7ad43ca8ea923140375e59cd7033a05f08bdabae170ed5e2e6fa"
+    },
+    {
+      "name": "Crate Pusher",
+      "packageName": "io.github.djmcc34.sokoban",
+      "versionCode": 2,
+      "description": "Push boxes onto goals. 40 original levels.",
+      "category": "Puzzle",
+      "size": 58957,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/sokoban.apk",
+      "sha256": "e6d95891ac09b11412b2ed8227ab11b7d6df73e8701e4ddd443a0b97c6a1013a"
+    },
+    {
+      "name": "Shopping",
+      "packageName": "io.github.djmcc34.shopping",
+      "versionCode": 1,
+      "description": "Shopping lists with quantities, regulars and suggestions.",
+      "category": "Tools",
+      "size": 79437,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/shopping.apk",
+      "sha256": "82ff3b779fb47432f24e5b7177f9007ac7bfcf22791402dd4009a148f0edffc8"
+    },
+    {
+      "name": "Picker",
+      "packageName": "io.github.djmcc34.picker",
+      "versionCode": 1,
+      "description": "Flip a coin, roll dice, or pick a number or list item.",
+      "category": "Tools",
+      "size": 79437,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/picker.apk",
+      "sha256": "5f254a67f8e03226611dc4984fc71b30933bc6bf5dea055e9b6ce01d0c8e2f3f"
+    },
+    {
+      "name": "Countdown",
+      "packageName": "io.github.djmcc34.countdown",
+      "versionCode": 1,
+      "description": "Count the days to birthdays, bills and events.",
+      "category": "Tools",
+      "size": 58957,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/countdown.apk",
+      "sha256": "8556dcd4890840a37178eb5ce24909525ecf6097a9f7619c2df46e8faedfa776"
+    },
+    {
+      "name": "Yeti Run",
+      "packageName": "io.github.djmcc34.yetirun",
+      "versionCode": 1,
+      "description": "Ski past trees and rocks, land tricks and outrun the yeti.",
+      "category": "Action",
+      "size": 71245,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/yetirun.apk",
+      "sha256": "972eb8ae8c8cbbdbf89357ea9aedb4d0f19dccaead28f5a640cfba3d6fb9e4ec"
+    },
+    {
+      "name": "Stack Kiln",
+      "packageName": "io.github.djmcc34.stackkiln",
+      "versionCode": 1,
+      "description": "Falling clay blocks: join 4 of a glaze to fire them.",
+      "category": "Puzzle",
+      "size": 67149,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/stackkiln.apk",
+      "sha256": "5443b403d9704240d6a30978640fa4605eebbb6cea0505228cfa2d45ab52412f"
+    },
+    {
+      "name": "Rising Tower",
+      "packageName": "io.github.djmcc34.risingtower",
+      "versionCode": 1,
+      "description": "Hop up an endless tower before the lava catches you.",
+      "category": "Action",
+      "size": 71245,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/risingtower.apk",
+      "sha256": "8632ab9a8816533c8894beafc728de153e8abcb07a0a232365a6c5c234108396"
+    },
+    {
+      "name": "Beat Hopper",
+      "packageName": "io.github.djmcc34.beathopper",
+      "versionCode": 3,
+      "description": "Jump, flip and fly to the beat in 6 musical levels, with practice mode.",
+      "category": "Action",
+      "size": 67149,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/beathopper.apk",
+      "sha256": "60fe8fb6f2979edd06d70eac4d96370244ac855bf2dcda46030276f64935b239"
+    },
+    {
+      "name": "Freedoom",
+      "packageName": "io.github.djmcc34.freedoom",
+      "versionCode": 3,
+      "description": "Classic Doom shooter with free levels: 68 to fight through.",
+      "category": "Action",
+      "size": 21809196,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/freedoom.apk",
+      "sha256": "52865013c38b888677a02340b3942ef6461af2b2f11a4df9ea8859068b315b22"
+    },
+    {
+      "name": "Puzzle Box",
+      "packageName": "io.github.djmcc34.puzzlebox",
+      "versionCode": 2,
+      "description": "Ten logic puzzles: Bridges, Light Up, Towers and more.",
+      "category": "Puzzle",
+      "size": 325338,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/puzzlebox.apk",
+      "sha256": "e94ab48d2cd1343a16e8100ebcc475de5e7442276c5aac4d4510f461aa327223"
+    },
+    {
+      "name": "Pixel Depths",
+      "packageName": "io.github.djmcc34.pixeldepths",
+      "versionCode": 939,
+      "description": "Turn-based dungeon crawl. Every run is different.",
+      "category": "Action",
+      "size": 31418177,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/pixeldepths.apk",
+      "sha256": "c2598161c9ec1cfe11163a917626d889416734c82b47bdb7f38b44dc00321c63"
+    },
+    {
+      "name": "Long Dawn",
+      "packageName": "io.github.djmcc34.longdawn",
+      "versionCode": 14,
+      "description": "Found cities, explore and outlast six tribes. Turn by turn.",
+      "category": "Action",
+      "size": 173645,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/longdawn.apk",
+      "sha256": "4150794449cacea74f018a418994ca1d4aa5d517f5225c17a1054217a96c8c8c"
+    }
+  ]
+}

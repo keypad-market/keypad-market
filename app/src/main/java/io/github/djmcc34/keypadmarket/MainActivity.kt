@@ -1,0 +1,269 @@
+package io.github.djmcc34.keypadmarket
+
+import android.app.AlertDialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.provider.Settings
+import android.text.format.Formatter
+import android.view.KeyEvent
+import android.view.View
+import android.view.WindowInsets
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.github.djmcc34.keypadmarket.ui.theme.KeypadMarketTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (Catalog.apps.isEmpty() && !Installer.busy) Catalog.loadSaved(this)
+        setContent {
+            KeypadMarketTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    StoreScreen(::onSelect, ::onUninstall, Modifier.padding(innerPadding))
+                }
+            }
+        }
+        // TCL adds an empty soft-key bar to every window; with the status bar it takes 48 of the 320 pixels.
+        window.insetsController?.hide(WindowInsets.Type.systemBars())
+        val softKeys = resources.getIdentifier("decor_menu_bar", "id", "android")
+        window.decorView.findViewById<View>(softKeys)?.visibility = View.GONE
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Catalog.reloadInstalled(this)
+        if (Installer.askingUninstall) {
+            // Android sends no result when its dialog is dismissed with Back.
+            Installer.askingUninstall = false
+            Installer.message = ""
+        }
+        if (Installer.needsPermission && packageManager.canRequestPackageInstalls()) {
+            Installer.needsPermission = false
+            Installer.message = "Installs are now allowed. Press OK to install."
+        }
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        val action: () -> Unit = when (keyCode) {
+            KeyEvent.KEYCODE_STAR -> ::refresh
+            // Rows take 5 as OK. It only gets here with no list yet, where the message says to press it.
+            KeyEvent.KEYCODE_5 -> ::refresh
+            KeyEvent.KEYCODE_SOFT_LEFT, KeyEvent.KEYCODE_SOFT_RIGHT, KeyEvent.KEYCODE_MENU -> ::showMenu
+            else -> return super.onKeyDown(keyCode, event)
+        }
+        if (event.repeatCount == 0) action()
+        return true
+    }
+
+    private fun refresh() {
+        if (!Installer.busy) Catalog.refresh(this)
+    }
+
+    private fun showMenu() {
+        AlertDialog.Builder(this).setItems(arrayOf("Refresh the list", "Help")) { _, item ->
+            if (item == 0) refresh() else showHelp()
+        }.show().listView.requestFocus()
+    }
+
+    private fun showHelp() {
+        AlertDialog.Builder(this)
+            .setMessage("Up / Down: choose an app\nLeft / Right: category\nOK or 5: install, update, open\n*: refresh the list\n0: uninstall (deletes its data)")
+            .setPositiveButton("OK", null)
+            .show()
+            .getButton(AlertDialog.BUTTON_POSITIVE).requestFocus()
+    }
+
+    private fun onSelect(app: StoreApp) {
+        if (Installer.busy) return
+        val isCurrent = Installer.current == app.packageName
+        val confirm = Installer.confirm
+        when {
+            actionFor(app, Catalog.installed[app.packageName]) == Action.OPEN -> {
+                val launch = packageManager.getLaunchIntentForPackage(app.packageName)
+                if (launch != null) startActivity(launch) else Installer.message = "${app.name} can't be opened."
+            }
+            isCurrent && confirm != null -> open(confirm)
+            isCurrent && Installer.needsPermission ->
+                open(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+            else -> Installer.start(this, app)
+        }
+    }
+
+    private fun onUninstall(app: StoreApp) {
+        if (!Installer.busy) Installer.uninstall(this, app)
+    }
+
+    private fun open(intent: Intent) {
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            Installer.confirm = null
+            Installer.needsPermission = false
+            Installer.message = "Installing is blocked: this phone has no screen to allow it."
+        }
+    }
+}
+
+@Composable
+fun StoreScreen(
+    onSelect: (StoreApp) -> Unit,
+    onUninstall: (StoreApp) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val first = remember { FocusRequester() }
+    val hasApps = Catalog.apps.isNotEmpty()
+    val categories = categories(Catalog.apps)
+    var chosen by rememberSaveable { mutableStateOf(ALL) }
+    // A refreshed list may no longer have the chosen category.
+    val category = if (chosen in categories) chosen else ALL
+    val shown = if (category == ALL) Catalog.apps else Catalog.apps.filter { it.category == category }
+    val scroll = rememberScrollState()
+    LaunchedEffect(hasApps, category) {
+        if (hasApps) {
+            first.requestFocus()
+            scroll.scrollTo(0)
+        }
+    }
+
+    Column(
+        modifier.fillMaxSize().padding(8.dp).onPreviewKeyEvent {
+            val step = when (it.key) {
+                Key.DirectionLeft -> -1
+                Key.DirectionRight -> 1
+                else -> return@onPreviewKeyEvent false
+            }
+            if (it.type == KeyEventType.KeyDown && it.nativeKeyEvent.repeatCount == 0) {
+                chosen = categories[(categories.indexOf(category) + step).mod(categories.size)]
+            }
+            true
+        },
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (categories.size > 1) {
+            Row {
+                Text("◀", fontWeight = FontWeight.Bold)
+                Text(
+                    "$category (${shown.size})",
+                    Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                    textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text("▶", fontWeight = FontWeight.Bold)
+            }
+        }
+        if (Installer.message.isNotEmpty()) {
+            Text(
+                Installer.message,
+                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        // shortcut: every row is built at once, switch to LazyColumn if the list grows past ~50 apps
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            shown.forEachIndexed { i, app ->
+                key(app.packageName) {
+                    AppRow(
+                        app,
+                        { onSelect(app) },
+                        (if (i == 0) Modifier.focusRequester(first) else Modifier).onKeyEvent {
+                            if (it.key == Key.Five) {
+                                if (it.type == KeyEventType.KeyDown && it.nativeKeyEvent.repeatCount == 0) onSelect(app)
+                                return@onKeyEvent true
+                            }
+                            val isZero = it.key == Key.Zero
+                            if (isZero && it.type == KeyEventType.KeyDown && it.nativeKeyEvent.repeatCount == 0) {
+                                onUninstall(app)
+                            }
+                            isZero
+                        },
+                    )
+                }
+            }
+        }
+        Text("OK: select  *: refresh  0: uninstall", style = MaterialTheme.typography.labelMedium)
+    }
+}
+
+@Composable
+private fun AppRow(app: StoreApp, onClick: () -> Unit, modifier: Modifier) {
+    var focused by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    val isCurrent = Installer.current == app.packageName
+    val action = actionFor(app, Catalog.installed[app.packageName])
+    val label = when {
+        action == Action.OPEN || !isCurrent -> action.label
+        Installer.busy -> "Wait…"
+        Installer.confirm != null -> "Confirm"
+        Installer.needsPermission -> "Allow"
+        else -> action.label
+    }
+    Column(
+        modifier
+            .fillMaxWidth()
+            .onFocusChanged { focused = it.isFocused }
+            .border(if (focused) BorderStroke(3.dp, colors.primary) else BorderStroke(1.dp, colors.outlineVariant))
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(8.dp)
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(app.name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+            Text(label, color = colors.primary, fontWeight = FontWeight.Bold)
+        }
+        Text(
+            app.description,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            Formatter.formatShortFileSize(LocalContext.current, app.size),
+            style = MaterialTheme.typography.labelMedium,
+        )
+    }
+}
