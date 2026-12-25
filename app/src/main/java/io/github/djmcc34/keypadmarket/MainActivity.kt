@@ -89,8 +89,6 @@ class MainActivity : ComponentActivity() {
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         val action: () -> Unit = when (keyCode) {
             KeyEvent.KEYCODE_STAR -> ::refresh
-            // Rows take 5 as OK. It only gets here with no list yet, where the message says to press it.
-            KeyEvent.KEYCODE_5 -> ::refresh
             KeyEvent.KEYCODE_SOFT_LEFT, KeyEvent.KEYCODE_SOFT_RIGHT, KeyEvent.KEYCODE_MENU -> ::showMenu
             else -> return super.onKeyDown(keyCode, event)
         }
@@ -226,7 +224,7 @@ fun StoreScreen(
                 }
             }
         }
-        Text("OK: select  *: refresh  0: uninstall", style = MaterialTheme.typography.labelMedium)
+        Text(if (shown.isEmpty()) "*: get the list" else "OK: select  *: refresh  0: uninstall", style = MaterialTheme.typography.labelMedium)
     }
 }
 

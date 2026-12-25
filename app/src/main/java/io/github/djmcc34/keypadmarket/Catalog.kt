@@ -77,9 +77,9 @@ object Catalog {
         try {
             apps = parseCatalog(file(context).readFully().decodeToString())
         } catch (e: FileNotFoundException) {
-            Installer.message = "No app list saved yet. Press 5 to get it."
+            Installer.message = "No app list saved yet. Press * to get it."
         } catch (e: Exception) {
-            Installer.message = "The saved app list can't be read. Press 5 to get it again."
+            Installer.message = "The saved app list can't be read. Press * to get it again."
         }
         reloadInstalled(context)
     }
