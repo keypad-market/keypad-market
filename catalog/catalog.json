@@ -213,12 +213,12 @@
     {
       "name": "Freedoom",
       "packageName": "io.github.djmcc34.freedoom",
-      "versionCode": 3,
+      "versionCode": 4,
       "description": "Classic Doom shooter with free levels: 68 to fight through.",
       "category": "Action",
       "size": 21809196,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/freedoom.apk",
-      "sha256": "52865013c38b888677a02340b3942ef6461af2b2f11a4df9ea8859068b315b22"
+      "sha256": "39b5d02a361408b61f3e01f1994fde4892010ada6eb4c8ba2dfe75257e23e0ed"
     },
     {
       "name": "Puzzle Box",
@@ -233,12 +233,12 @@
     {
       "name": "Pixel Depths",
       "packageName": "io.github.djmcc34.pixeldepths",
-      "versionCode": 939,
+      "versionCode": 940,
       "description": "Turn-based dungeon crawl. Every run is different.",
       "category": "Action",
       "size": 31418177,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/pixeldepths.apk",
-      "sha256": "c2598161c9ec1cfe11163a917626d889416734c82b47bdb7f38b44dc00321c63"
+      "sha256": "2164316965333afc30e5a3ba1a8b57cacf856fd69728ae9e32827038bee10ad0"
     },
     {
       "name": "Long Dawn",
