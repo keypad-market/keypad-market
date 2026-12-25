@@ -14,13 +14,13 @@ class CatalogTest {
 
     @Test
     fun realCatalogParses() {
-        assertEquals("io.github.djmcc34.minesweeper", parseCatalog(text).first().packageName)
+        assertEquals("io.github.djmcc34.keypadmarket", parseCatalog(text).first().packageName)
     }
 
     @Test
     fun unsafeEntriesAreRejected() {
         val http = assertThrows(JSONException::class.java) { parseCatalog(text.replace("https://", "http://")) }
-        assertTrue("Minesweeper" in http.message!!)
+        assertTrue("Keypad Market" in http.message!!)
         val sha = parseCatalog(text).first().sha256
         assertThrows(JSONException::class.java) { parseCatalog(text.replace(sha, "abc")) }
         assertThrows(JSONException::class.java) { parseCatalog("<html>") }
@@ -36,9 +36,20 @@ class CatalogTest {
     }
 
     @Test
+    fun storeIsOnlyShownWhenItHasAnUpdate() {
+        val (store, game) = parseCatalog(text).take(2).map { it.copy(versionCode = 5) }
+        val apps = listOf(store, game)
+        fun shown(installed: Long) = visible(apps, mapOf(store.packageName to installed), store.packageName)
+        assertEquals(apps, shown(4))
+        assertEquals(listOf(game), shown(5))
+        assertEquals("Updates: ${store.name}", updateMessage(apps, mapOf(store.packageName to 4L)))
+        assertEquals("", updateMessage(apps, mapOf(store.packageName to 5L, game.packageName to 6L)))
+    }
+
+    @Test
     fun categoriesAreOptionalAndKeepListOrder() {
         val apps = parseCatalog(text)
-        assertEquals(emptyList<String>(), apps.filter { it.category.isEmpty() }.map { it.name })
+        assertEquals(listOf("Keypad Market"), apps.filter { it.category.isEmpty() }.map { it.name })
         assertEquals(listOf(ALL, "Puzzle", "Board & cards", "Action", "Tools"), categories(apps))
         val old = parseCatalog(text.replace("\"category\"", "\"other\""))
         assertEquals(listOf(ALL), categories(old))

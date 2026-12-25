@@ -26,16 +26,17 @@ private const val MISMATCH =
 
 fun ByteArray.toHex() = joinToString("") { "%02x".format(it) }
 
-/** Opens an https link and checks for a 200 answer. The caller disconnects. */
-fun openHttps(url: String): HttpURLConnection {
+/** Opens an https link and checks for a 200 answer, or 304 if it still is what [etag] stands for. The caller disconnects. */
+fun openHttps(url: String, etag: String? = null): HttpURLConnection {
     val connection = (URL(url).openConnection() as HttpURLConnection).apply {
         connectTimeout = 20_000
         readTimeout = 30_000
+        if (etag != null) setRequestProperty("If-None-Match", etag)
     }
     try {
         // Redirects from https to http are not followed, so they end up here as 3xx.
         val code = connection.responseCode
-        if (code != 200) throw IOException("The server answered with error $code.")
+        if (code != 200 && (code != 304 || etag == null)) throw IOException("The server answered with error $code.")
         return connection
     } catch (e: Exception) {
         connection.disconnect()

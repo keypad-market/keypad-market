@@ -61,11 +61,23 @@ fun parseCatalog(text: String): List<StoreApp> {
     }
 }
 
+/** The store itself is only worth showing when it can be updated. */
+fun visible(apps: List<StoreApp>, installed: Map<String, Long>, self: String): List<StoreApp> =
+    apps.filter { it.packageName != self || actionFor(it, installed[self]) == Action.UPDATE }
+
+/** Empty when everything is up to date. */
+fun updateMessage(apps: List<StoreApp>, installed: Map<String, Long>): String {
+    val names = apps.filter { actionFor(it, installed[it.packageName]) == Action.UPDATE }.map { it.name }
+    return if (names.isEmpty()) "" else "Updates: ${names.joinToString()}"
+}
+
 const val ALL = "All"
 
 /** All, then each category in the order the list first mentions it. */
 fun categories(apps: List<StoreApp>): List<String> =
     listOf(ALL) + apps.map { it.category }.filter { it.isNotEmpty() }.distinct()
+
+private const val DAY = 24 * 60 * 60 * 1000L
 
 object Catalog {
     var apps by mutableStateOf(emptyList<StoreApp>())
@@ -76,12 +88,13 @@ object Catalog {
     fun loadSaved(context: Context) {
         try {
             apps = parseCatalog(file(context).readFully().decodeToString())
+            reloadInstalled(context)
+            Installer.message = updateMessage(apps, installed)
         } catch (e: FileNotFoundException) {
             Installer.message = "No app list saved yet. Press * to get it."
         } catch (e: Exception) {
             Installer.message = "The saved app list can't be read. Press * to get it again."
         }
-        reloadInstalled(context)
     }
 
     fun reloadInstalled(context: Context) {
@@ -94,17 +107,36 @@ object Catalog {
         }
     }
 
-    fun refresh(context: Context) {
+    private fun prefs(context: Context) = context.getSharedPreferences("list", Context.MODE_PRIVATE)
+
+    /** For when the app opens: once a day is enough, and it doesn't bother anyone who has a list. */
+    fun refreshDaily(context: Context) {
+        val age = System.currentTimeMillis() - prefs(context).getLong("checked", 0)
+        if (apps.isEmpty()) refresh(context) else if (age !in 0 until DAY) refresh(context, quiet = true)
+    }
+
+    fun refresh(context: Context, quiet: Boolean = false) {
         val app = context.applicationContext
-        Installer.busy = true
-        Installer.message = "Refreshing…"
+        // Without a list, "not changed" would be no help.
+        val etag = if (apps.isEmpty()) null else prefs(app).getString("etag", null)
+        if (!quiet) {
+            Installer.busy = true
+            Installer.message = "Refreshing…"
+        }
         thread {
             try {
-                val connection = openHttps(CATALOG_URL)
+                val connection = openHttps(CATALOG_URL, etag)
+                val newTag = connection.getHeaderField("ETag")
                 val bytes = try {
-                    connection.inputStream.use { it.readBytes() }
+                    if (connection.responseCode == 304) null else connection.inputStream.use { it.readBytes() }
                 } finally {
                     connection.disconnect()
+                }
+                val checked = prefs(app).edit().putLong("checked", System.currentTimeMillis())
+                if (bytes == null) {
+                    checked.apply()
+                    if (!quiet) Installer.message = updateMessage(apps, installed).ifEmpty { "The app list is up to date." }
+                    return@thread
                 }
                 val fresh = parseCatalog(bytes.decodeToString())
                 // Saved only once it has parsed, so a bad list never replaces a good one.
@@ -117,13 +149,16 @@ object Catalog {
                     file.failWrite(out)
                     throw e
                 }
+                checked.putString("etag", newTag).apply()
                 apps = fresh
                 reloadInstalled(app)
-                Installer.message = "App list updated."
+                val updates = updateMessage(apps, installed)
+                if (!quiet) Installer.message = updates.ifEmpty { "App list updated." }
+                else if (Installer.message.isEmpty()) Installer.message = updates
             } catch (e: Exception) {
-                Installer.message = "Refresh failed. ${errorMessage(e)}"
+                if (!quiet) Installer.message = "Refresh failed. ${errorMessage(e)}"
             } finally {
-                Installer.busy = false
+                if (!quiet) Installer.busy = false
             }
         }
     }

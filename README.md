@@ -60,7 +60,7 @@ When you are done, turn USB debugging off again.
 
 ### Allow the store to install apps
 
-Open Keypad Market, press `*` to get the list, and press OK on an app. The first time, Android asks for permission: press
+Open Keypad Market, wait for the list, and press OK on an app. The first time, Android asks for permission: press
 OK again, turn on "Allow from this source", press Back, and press OK on the app once more.
 
 Android then asks before every install. It starts on Cancel, so press Right and then OK.
@@ -78,12 +78,14 @@ adb shell appops set io.github.djmcc34.keypadmarket REQUEST_INSTALL_PACKAGES all
 | Up / Down | Move through the list |
 | OK or 5 | Install, Update or Open |
 | Left / Right | Switch category |
-| * | Get the latest list, with new apps and updates |
+| * | Look for new apps and updates right now |
 | Soft key | Menu, with help |
 | 0 | Uninstall. **This also deletes the app's saved games and data** |
 
-The store can't update itself. For a new version, install the new file the same way as before. With a computer, use
-`adb install -r keypad-market.apk`.
+Updates are named at the top of the screen, also those of the store itself. It closes while it updates, so open it again after.
+
+The store looks for updates when you open it, at most once a day. That takes a few kilobytes, and the list is only downloaded
+when it has changed. It never goes online in the background.
 
 ## If something goes wrong
 

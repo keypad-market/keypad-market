@@ -1,6 +1,16 @@
 {
   "apps": [
     {
+      "name": "Keypad Market",
+      "packageName": "io.github.djmcc34.keypadmarket",
+      "versionCode": 3,
+      "description": "The store itself. It closes while it updates. Open it again after.",
+      "category": "",
+      "size": 1552634,
+      "apkUrl": "https://github.com/keypad-market/keypad-market/releases/download/v1.2/keypad-market.apk",
+      "sha256": "f9ee3ea1589811bd8b7370d634cf1971bcba9b431f3b69f8990ece78c5c290b2"
+    },
+    {
       "name": "Minesweeper",
       "packageName": "io.github.djmcc34.minesweeper",
       "versionCode": 3,

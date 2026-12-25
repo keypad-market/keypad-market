@@ -72,6 +72,11 @@ class MainActivity : ComponentActivity() {
         window.decorView.findViewById<View>(softKeys)?.visibility = View.GONE
     }
 
+    override fun onStart() {
+        super.onStart()
+        if (!Installer.busy) Catalog.refreshDaily(this)
+    }
+
     override fun onResume() {
         super.onResume()
         Catalog.reloadInstalled(this)
@@ -131,7 +136,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun onUninstall(app: StoreApp) {
-        if (!Installer.busy) Installer.uninstall(this, app)
+        if (!Installer.busy && app.packageName != packageName) Installer.uninstall(this, app)
     }
 
     private fun open(intent: Intent) {
@@ -152,12 +157,13 @@ fun StoreScreen(
     modifier: Modifier = Modifier,
 ) {
     val first = remember { FocusRequester() }
-    val hasApps = Catalog.apps.isNotEmpty()
-    val categories = categories(Catalog.apps)
+    val apps = visible(Catalog.apps, Catalog.installed, LocalContext.current.packageName)
+    val hasApps = apps.isNotEmpty()
+    val categories = categories(apps)
     var chosen by rememberSaveable { mutableStateOf(ALL) }
     // A refreshed list may no longer have the chosen category.
     val category = if (chosen in categories) chosen else ALL
-    val shown = if (category == ALL) Catalog.apps else Catalog.apps.filter { it.category == category }
+    val shown = if (category == ALL) apps else apps.filter { it.category == category }
     val scroll = rememberScrollState()
     LaunchedEffect(hasApps, category) {
         if (hasApps) {
