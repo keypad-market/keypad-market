@@ -269,6 +269,16 @@
       "size": 222741,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/dogear-1.0/dogear.apk",
       "sha256": "0ad0f916f4bf66eea0596542318e048053afb7585763da878818458632d73e77"
+    },
+    {
+      "name": "Mail Slot",
+      "packageName": "io.github.djmcc34.mailslot",
+      "versionCode": 1,
+      "description": "Read and send Gmail and Yahoo mail, with files. Needs an app password.",
+      "category": "Tools",
+      "size": 503343,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/mailslot-1.0/mailslot.apk",
+      "sha256": "ee5c5936cd3a363ab58ca5aee560f0a4c1710a4068c262f4fbd45369fa351e61"
     }
   ]
 }
