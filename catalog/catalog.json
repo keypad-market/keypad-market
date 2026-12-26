@@ -259,6 +259,16 @@
       "size": 173645,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/longdawn-1.4/longdawn.apk",
       "sha256": "a2858b4c2bcfe0e46f8a5b2c2b756615974c33cc9fb1beea3b104d3e888609a6"
+    },
+    {
+      "name": "Dog Ear",
+      "packageName": "io.github.djmcc34.dogear",
+      "versionCode": 1,
+      "description": "Read PDF, Word, Excel, text and picture files. Offline.",
+      "category": "Tools",
+      "size": 222741,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/dogear-1.0/dogear.apk",
+      "sha256": "0ad0f916f4bf66eea0596542318e048053afb7585763da878818458632d73e77"
     }
   ]
 }
