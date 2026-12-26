@@ -289,6 +289,16 @@
       "size": 10282711,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/unofficialtg-1.0/unofficialtg.apk",
       "sha256": "8adc8fd02c9df183326311414227869f3cde5f126581374e17826e3f6c7fd047"
+    },
+    {
+      "name": "Zip Tie",
+      "packageName": "io.github.djmcc34.ziptie",
+      "versionCode": 1,
+      "description": "Open, extract and make archives: zip, 7z, RAR and tar. Offline.",
+      "category": "Tools",
+      "size": 292512,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/ziptie-1.0/ziptie.apk",
+      "sha256": "f052c585c941a4873b9ce9c188ffd51b4676a389bd2598367a568ed011cc1bb5"
     }
   ]
 }
