@@ -223,12 +223,12 @@
     {
       "name": "Freedoom",
       "packageName": "io.github.djmcc34.freedoom",
-      "versionCode": 4,
+      "versionCode": 5,
       "description": "Classic Doom shooter with free levels: 68 to fight through.",
       "category": "Action",
       "size": 21809196,
-      "apkUrl": "https://github.com/keypad-market/apps/releases/download/apps-1/freedoom.apk",
-      "sha256": "39b5d02a361408b61f3e01f1994fde4892010ada6eb4c8ba2dfe75257e23e0ed"
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/freedoom-1.2.2/freedoom.apk",
+      "sha256": "44c0cfec0d580fbfede27f6b1ec96ddafe5ece7d0419272f84539b7466f6c590"
     },
     {
       "name": "Puzzle Box",
