@@ -279,6 +279,16 @@
       "size": 503343,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/mailslot-1.0/mailslot.apk",
       "sha256": "ee5c5936cd3a363ab58ca5aee560f0a4c1710a4068c262f4fbd45369fa351e61"
+    },
+    {
+      "name": "Unofficial TG for Keypads",
+      "packageName": "io.github.djmcc34.unofficialtelegram",
+      "versionCode": 1,
+      "description": "Chats and groups with the Telegram API. Not the official app. Needs Telegram on another device.",
+      "category": "Tools",
+      "size": 10282711,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/unofficialtg-1.0/unofficialtg.apk",
+      "sha256": "8adc8fd02c9df183326311414227869f3cde5f126581374e17826e3f6c7fd047"
     }
   ]
 }
