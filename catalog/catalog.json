@@ -349,6 +349,16 @@
       "size": 362672,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/clamshell-1.0/clamshell.apk",
       "sha256": "5f10199a08d857333d7a55b45c6410e79cead9389c70d06cbc456c7ebc5addee"
+    },
+    {
+      "name": "KLM Chat",
+      "packageName": "io.github.djmcc34.klmchat",
+      "versionCode": 1,
+      "description": "Chat with a tiny AI that runs on the phone itself, without the internet. Fun, but often wrong. 113 MB, use Wi-Fi.",
+      "category": "Tools",
+      "size": 112748255,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/klmchat-1.0/klmchat.apk",
+      "sha256": "d3d32994a0c01d94a3c675aaaacce3142ebed180c378d93c54f895047b476fec"
     }
   ]
 }
