@@ -343,12 +343,12 @@
     {
       "name": "Clamshell",
       "packageName": "io.github.djmcc34.clamshell",
-      "versionCode": 1,
+      "versionCode": 2,
       "description": "A terminal with ssh, git and Termux packages. Commands to pick by number.",
       "category": "Tools",
       "size": 362672,
-      "apkUrl": "https://github.com/keypad-market/apps/releases/download/clamshell-1.0/clamshell.apk",
-      "sha256": "5f10199a08d857333d7a55b45c6410e79cead9389c70d06cbc456c7ebc5addee"
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/clamshell-1.1/clamshell.apk",
+      "sha256": "20a3cbd5b78546cd51593e6b76e2a3dcd47bc0be41ca72e1ddd836ef5887f555"
     },
     {
       "name": "KLM Chat",
