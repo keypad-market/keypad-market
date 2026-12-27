@@ -359,6 +359,16 @@
       "size": 112748255,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/klmchat-1.0/klmchat.apk",
       "sha256": "d3d32994a0c01d94a3c675aaaacce3142ebed180c378d93c54f895047b476fec"
+    },
+    {
+      "name": "Tiny Poet",
+      "packageName": "io.github.djmcc34.tinypoet",
+      "versionCode": 1,
+      "description": "Writes poems with a tiny AI trained on old public domain verse. Offline. Often strange.",
+      "category": "Tools",
+      "size": 2889429,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/tinypoet-1.0/tinypoet.apk",
+      "sha256": "5beb8ca474f12174b27dd7c38ee9a29f2fdbb07128b5b01fb947a02f69582a66"
     }
   ]
 }
