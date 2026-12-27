@@ -30,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -56,13 +57,17 @@ import androidx.compose.ui.unit.dp
 import io.github.djmcc34.keypadmarket.ui.theme.KeypadMarketTheme
 
 class MainActivity : ComponentActivity() {
+    /** 0 when search is closed. Goes up each time it is asked for, which also brings the cursor back to the box. */
+    private var searches by mutableIntStateOf(0)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        searches = savedInstanceState?.getInt("searches") ?: 0
         if (Catalog.apps.isEmpty() && !Installer.busy) Catalog.loadSaved(this)
         setContent {
             KeypadMarketTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    StoreScreen(::onSelect, ::onUninstall, Modifier.padding(innerPadding))
+                    StoreScreen(::onSelect, ::onUninstall, searches, { searches = 0 }, Modifier.padding(innerPadding))
                 }
             }
         }
@@ -70,6 +75,11 @@ class MainActivity : ComponentActivity() {
         window.insetsController?.hide(WindowInsets.Type.systemBars())
         val softKeys = resources.getIdentifier("decor_menu_bar", "id", "android")
         window.decorView.findViewById<View>(softKeys)?.visibility = View.GONE
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("searches", searches)
     }
 
     override fun onStart() {
@@ -94,6 +104,7 @@ class MainActivity : ComponentActivity() {
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         val action: () -> Unit = when (keyCode) {
             KeyEvent.KEYCODE_STAR -> ::refresh
+            KeyEvent.KEYCODE_POUND -> ::openSearch
             KeyEvent.KEYCODE_SOFT_LEFT, KeyEvent.KEYCODE_SOFT_RIGHT, KeyEvent.KEYCODE_MENU -> ::showMenu
             else -> return super.onKeyDown(keyCode, event)
         }
@@ -105,15 +116,23 @@ class MainActivity : ComponentActivity() {
         if (!Installer.busy) Catalog.refresh(this)
     }
 
+    private fun openSearch() {
+        searches++
+    }
+
     private fun showMenu() {
-        AlertDialog.Builder(this).setItems(arrayOf("Refresh the list", "Help")) { _, item ->
-            if (item == 0) refresh() else showHelp()
+        AlertDialog.Builder(this).setItems(arrayOf("Search", "Refresh the list", "Help")) { _, item ->
+            when (item) {
+                0 -> openSearch()
+                1 -> refresh()
+                else -> showHelp()
+            }
         }.show().listView.requestFocus()
     }
 
     private fun showHelp() {
         AlertDialog.Builder(this)
-            .setMessage("Up / Down: choose an app\nLeft / Right: category\nOK or 5: install, update, open\n*: refresh the list\n0: uninstall (deletes its data)")
+            .setMessage("Up / Down: choose an app\nLeft / Right: category\nOK or 5: install, update, open\n#: search\n*: refresh the list\n0: uninstall (deletes its data)")
             .setPositiveButton("OK", null)
             .show()
             .getButton(AlertDialog.BUTTON_POSITIVE).requestFocus()
@@ -154,6 +173,8 @@ class MainActivity : ComponentActivity() {
 fun StoreScreen(
     onSelect: (StoreApp) -> Unit,
     onUninstall: (StoreApp) -> Unit,
+    searches: Int,
+    onSearchDone: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val first = remember { FocusRequester() }
@@ -165,8 +186,17 @@ fun StoreScreen(
     val category = if (chosen in categories) chosen else ALL
     val shown = if (category == ALL) apps else apps.filter { it.category == category }
     val scroll = rememberScrollState()
+    // Where the list was when search opened.
+    var last by rememberSaveable { mutableStateOf("") }
+    if (searches > 0) {
+        SearchScreen(apps, searches, onSelect, onUninstall, onSearchDone, modifier)
+        return
+    }
+    val back = remember { FocusRequester() }
     LaunchedEffect(hasApps, category) {
-        if (hasApps) {
+        if (shown.any { it.packageName == last }) {
+            back.requestFocus()
+        } else if (hasApps) {
             first.requestFocus()
             scroll.scrollTo(0)
         }
@@ -180,6 +210,7 @@ fun StoreScreen(
                 else -> return@onPreviewKeyEvent false
             }
             if (it.type == KeyEventType.KeyDown && it.nativeKeyEvent.repeatCount == 0) {
+                last = ""
                 chosen = categories[(categories.indexOf(category) + step).mod(categories.size)]
             }
             true
@@ -215,22 +246,38 @@ fun StoreScreen(
                     AppRow(
                         app,
                         { onSelect(app) },
-                        (if (i == 0) Modifier.focusRequester(first) else Modifier).onKeyEvent {
-                            if (it.key == Key.Five) {
-                                if (it.type == KeyEventType.KeyDown && it.nativeKeyEvent.repeatCount == 0) onSelect(app)
-                                return@onKeyEvent true
-                            }
-                            val isZero = it.key == Key.Zero
-                            if (isZero && it.type == KeyEventType.KeyDown && it.nativeKeyEvent.repeatCount == 0) {
-                                onUninstall(app)
-                            }
-                            isZero
-                        },
+                        (if (i == 0) Modifier.focusRequester(first) else Modifier)
+                            .then(if (app.packageName == last) Modifier.focusRequester(back) else Modifier)
+                            .onFocusChanged { if (it.isFocused) last = app.packageName }
+                            .rowKeys({ onSelect(app) }, { onUninstall(app) }),
                     )
                 }
             }
         }
-        Text(if (shown.isEmpty()) "*: get the list" else "OK: select  *: refresh  0: uninstall", style = MaterialTheme.typography.labelMedium)
+        Text(if (shown.isEmpty()) "*: get the list" else "OK: select  #: search  0: uninstall", style = MaterialTheme.typography.labelMedium)
+    }
+}
+
+/** 5 is the same as OK, 0 uninstalls. */
+fun Modifier.rowKeys(onSelect: () -> Unit, onUninstall: () -> Unit) = onKeyEvent {
+    val action = when (it.key) {
+        Key.Five -> onSelect
+        Key.Zero -> onUninstall
+        else -> return@onKeyEvent false
+    }
+    if (it.type == KeyEventType.KeyDown && it.nativeKeyEvent.repeatCount == 0) action()
+    true
+}
+
+/** What OK does on this app, or what the install is waiting for. */
+fun rowLabel(app: StoreApp): String {
+    val action = actionFor(app, Catalog.installed[app.packageName])
+    return when {
+        action == Action.OPEN || Installer.current != app.packageName -> action.label
+        Installer.busy -> "Wait…"
+        Installer.confirm != null -> "Confirm"
+        Installer.needsPermission -> "Allow"
+        else -> action.label
     }
 }
 
@@ -238,15 +285,6 @@ fun StoreScreen(
 private fun AppRow(app: StoreApp, onClick: () -> Unit, modifier: Modifier) {
     var focused by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
-    val isCurrent = Installer.current == app.packageName
-    val action = actionFor(app, Catalog.installed[app.packageName])
-    val label = when {
-        action == Action.OPEN || !isCurrent -> action.label
-        Installer.busy -> "Wait…"
-        Installer.confirm != null -> "Confirm"
-        Installer.needsPermission -> "Allow"
-        else -> action.label
-    }
     Column(
         modifier
             .fillMaxWidth()
@@ -257,7 +295,7 @@ private fun AppRow(app: StoreApp, onClick: () -> Unit, modifier: Modifier) {
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(app.name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
-            Text(label, color = colors.primary, fontWeight = FontWeight.Bold)
+            Text(rowLabel(app), color = colors.primary, fontWeight = FontWeight.Bold)
         }
         Text(
             app.description,

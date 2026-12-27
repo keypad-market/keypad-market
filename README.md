@@ -5,7 +5,7 @@ keys, is free, and has no ads and no accounts.
 
 ![Keypad Market on a TCL Flip 2](docs/store.png)
 
-It has 25 apps: puzzles, board and card games, action games and a few tools. The [full list and their source
+It has more than 30 apps: puzzles, board and card games, action games and a few tools. The [full list and their source
 code](https://github.com/keypad-market/apps) are in their own repository.
 
 ## Which phones
@@ -78,9 +78,13 @@ adb shell appops set io.github.djmcc34.keypadmarket REQUEST_INSTALL_PACKAGES all
 | Up / Down | Move through the list |
 | OK or 5 | Install, Update or Open |
 | Left / Right | Switch category |
+| # | Search |
 | * | Look for new apps and updates right now |
-| Soft key | Menu, with help |
+| Soft key | Menu, with search and help |
 | 0 | Uninstall. **This also deletes the app's saved games and data** |
+
+Search looks through names, categories and descriptions, and forgives a small typo. It searches the list saved on the phone, so it
+works offline and what you type is not sent anywhere.
 
 Updates are named at the top of the screen, also those of the store itself. It closes while it updates, so open it again after.
 

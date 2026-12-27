@@ -13,16 +13,27 @@ android {
         applicationId = "io.github.djmcc34.keypadmarket"
         minSdk = 30
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
+        manifestPlaceholders["label"] = "Keypad Market"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".test" // its own app, so testing never touches the real one
+            manifestPlaceholders["label"] = "Market test"
+        }
         release {
             optimization {
                 enable = true
+            }
+            // An optimized copy for trying on the phone, in place of the debug build: gradlew assembleRelease -PtestCopy
+            if (providers.gradleProperty("testCopy").isPresent) {
+                applicationIdSuffix = ".test"
+                manifestPlaceholders["label"] = "Market test"
+                signingConfig = signingConfigs.getByName("debug")
             }
         }
     }
