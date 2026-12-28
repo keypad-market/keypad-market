@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.djmcc34.keypadmarket"
         minSdk = 30
         targetSdk = 37
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 5
+        versionName = "1.4"
         manifestPlaceholders["label"] = "Keypad Market"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

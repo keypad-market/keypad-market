@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        if (!Installer.busy) Catalog.refreshDaily(this)
+        if (!Installer.busy) Catalog.refreshOnOpen(this)
     }
 
     override fun onResume() {

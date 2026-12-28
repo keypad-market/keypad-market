@@ -77,8 +77,6 @@ const val ALL = "All"
 fun categories(apps: List<StoreApp>): List<String> =
     listOf(ALL) + apps.map { it.category }.filter { it.isNotEmpty() }.distinct()
 
-private const val DAY = 24 * 60 * 60 * 1000L
-
 object Catalog {
     var apps by mutableStateOf(emptyList<StoreApp>())
     var installed by mutableStateOf(emptyMap<String, Long>())
@@ -109,11 +107,8 @@ object Catalog {
 
     private fun prefs(context: Context) = context.getSharedPreferences("list", Context.MODE_PRIVATE)
 
-    /** For when the app opens: once a day is enough, and it doesn't bother anyone who has a list. */
-    fun refreshDaily(context: Context) {
-        val age = System.currentTimeMillis() - prefs(context).getLong("checked", 0)
-        if (apps.isEmpty()) refresh(context) else if (age !in 0 until DAY) refresh(context, quiet = true)
-    }
+    /** For every time the app opens: quiet when there is a list, and cheap, as an unchanged list answers 304 to the ETag. */
+    fun refreshOnOpen(context: Context) = refresh(context, quiet = apps.isNotEmpty())
 
     fun refresh(context: Context, quiet: Boolean = false) {
         val app = context.applicationContext

@@ -88,7 +88,7 @@ works offline and what you type is not sent anywhere.
 
 Updates are named at the top of the screen, also those of the store itself. It closes while it updates, so open it again after.
 
-The store looks for updates when you open it, at most once a day. That takes a few kilobytes, and the list is only downloaded
+The store looks for updates every time you open it. That takes a few kilobytes, and the list is only downloaded
 when it has changed. It never goes online in the background.
 
 ## If something goes wrong
