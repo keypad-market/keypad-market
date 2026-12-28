@@ -353,12 +353,12 @@
     {
       "name": "KLM Chat",
       "packageName": "io.github.djmcc34.klmchat",
-      "versionCode": 1,
+      "versionCode": 2,
       "description": "Chat with a tiny AI that runs on the phone itself, without the internet. Fun, but often wrong. 113 MB, use Wi-Fi.",
       "category": "Tools",
       "size": 112748255,
-      "apkUrl": "https://github.com/keypad-market/apps/releases/download/klmchat-1.0/klmchat.apk",
-      "sha256": "d3d32994a0c01d94a3c675aaaacce3142ebed180c378d93c54f895047b476fec"
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/klmchat-1.1/klmchat.apk",
+      "sha256": "9d6e75a456fa509190c87f4e35c022577bf1c6f66d0dee0430680c0bccefd549"
     },
     {
       "name": "Tiny Poet",
