@@ -363,12 +363,12 @@
     {
       "name": "Tiny Poet",
       "packageName": "io.github.djmcc34.tinypoet",
-      "versionCode": 2,
-      "description": "Tiny AI writes poems, or epic prose as The Portable Homer. Offline. Often strange.",
+      "versionCode": 3,
+      "description": "Tiny AI writes poems, ballads or Homer-like prose. Offline. Often strange.",
       "category": "Tools",
-      "size": 5670675,
-      "apkUrl": "https://github.com/keypad-market/apps/releases/download/tinypoet-1.1/tinypoet.apk",
-      "sha256": "87160859b0cc28a46dd9cfc61719df4589b3225e98d57ba56652d827a70ec597"
+      "size": 8451923,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/tinypoet-1.2/tinypoet.apk",
+      "sha256": "58b17f89e2728b0551867b0249f270a7b576f9bf60f2436bf1c4138b62e74795"
     }
   ]
 }
