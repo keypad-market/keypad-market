@@ -369,6 +369,16 @@
       "size": 8451923,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/tinypoet-1.2/tinypoet.apk",
       "sha256": "58b17f89e2728b0551867b0249f270a7b576f9bf60f2436bf1c4138b62e74795"
+    },
+    {
+      "name": "Porthole",
+      "packageName": "io.github.djmcc34.porthole",
+      "versionCode": 1,
+      "description": "Private browser: no history, blocks pop-ups and ads. Some newer sites won't work.",
+      "category": "Tools",
+      "size": 144865,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/porthole-1.0/porthole.apk",
+      "sha256": "1c40f6f39afb304c7a35bf1cfb70f7172461d698b5d0e9e00768234a50922712"
     }
   ]
 }
