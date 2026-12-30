@@ -379,6 +379,16 @@
       "size": 144865,
       "apkUrl": "https://github.com/keypad-market/apps/releases/download/porthole-1.1/porthole.apk",
       "sha256": "655d70052831c904eb2945d7c767da731f4b3630d337b6412b947c2de6a2cfcc"
+    },
+    {
+      "name": "QR Reader",
+      "packageName": "io.github.djmcc34.qrreader",
+      "versionCode": 1,
+      "description": "Scan QR codes with the camera, then open the link or copy the text. Offline.",
+      "category": "Tools",
+      "size": 99814,
+      "apkUrl": "https://github.com/keypad-market/apps/releases/download/qrreader-1.0/qrreader.apk",
+      "sha256": "a4b8f89497d51bc27fd3b5a5d936f4119f8d5c1774fd7de271a5a04803916f1a"
     }
   ]
 }
