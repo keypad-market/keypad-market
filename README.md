@@ -108,5 +108,6 @@ Anything else: [open an issue](https://github.com/keypad-market/keypad-market/is
 The store only downloads over HTTPS from this project's GitHub pages, and checks every file against a fingerprint in
 [the list](catalog/catalog.json) before installing. Android asks you before every install. All the source code is public.
 
-The store's own code has no open source license: you may read it, but ask before reusing it. Its libraries, from AndroidX and
+The store's own code is under the [MIT License](LICENSE): use it, change it and share it for any purpose, as long as copies keep the
+copyright and license notice. Its libraries, from AndroidX and
 Kotlin, are under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
